@@ -597,3 +597,10 @@ p{margin:0 0 1em;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* quote forms: hidden trap field for bots, sending state, send error */
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.qq .btn[disabled]{opacity:.72;cursor:progress}
+.send-err{margin:14px 0 0;color:#A33A2A;font-size:.92rem;font-weight:500;line-height:1.45;text-align:center}
+.send-err:empty{display:none}
+.send-err a{color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap}

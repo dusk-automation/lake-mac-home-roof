@@ -52,6 +52,16 @@ Job photos sent by the owner (since 7 December 2026)
   Used on: Our work (two new before-and-afters and the gallery), Services (Patios, Carpentry) and the
     home page's Recent work (the deck, in place of the shed). Captions written from the photos.
 
+Quote forms (version 7)
+  Both forms (home page quick quote, contact page) post to Dusk's own form sender, dusk-forms
+    (client-sites/dusk-forms, a Cloudflare Worker), at
+    https://dusk-forms.dusk-automation.workers.dev/send/lake-mac. It emails Jack at
+    lakemachomeroofco@gmail.com (the address on his Facebook page) a summary written from the answers,
+    with any photos attached, through Resend from forms@duskautomation.org. Replying reaches the
+    customer when they gave an email address. Nothing from the form is stored by Dusk.
+  Photos are shrunk to at most 1600 px on the visitor's device first (up to 5), which also strips
+    their location data. If the form can't send, the visitor is told so and given Jack's number.
+
 Earlier home page heroes (no longer on the site)
   27 October to 7 December 2026: an AI-generated scene made on Higgsfield (GPT Image 2.5 stills, a
     Kling 3.0 loop upscaled with Topaz; 16 credits), named as AI-generated in every page's footer.

@@ -1,4 +1,5 @@
-/* Lake Mac Home & Roof Co. — design preview by Dusk. Nothing on this site sends data anywhere. */
+/* Lake Mac Home & Roof Co. — website by Dusk. The two quote forms post to Dusk's form sender
+   (dusk-forms, a Cloudflare Worker), which emails Jack a summary. Nothing else sends data anywhere. */
 (function () {
   'use strict';
   window.__lmh = true;
@@ -241,6 +242,38 @@
     items.forEach(function (n, i) { n.addEventListener('mouseenter', function () { activate(i); }); });
   }
 
+  /* ---------- sending a quote form ---------- */
+  /* Photos are redrawn smaller on the visitor's own device before sending: quicker on a phone,
+     and it drops the photo's hidden details (such as where it was taken). */
+  var shrink = function (file) {
+    return new Promise(function (done) {
+      if (!file || !/^image\//.test(file.type || 'image/')) { done(null); return; }
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 1600 / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        if (c.toBlob) c.toBlob(function (b) { done(b); }, 'image/jpeg', 0.8); else done(null);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); done(null); };
+      img.src = url;
+    });
+  };
+  var collect = function (f) {
+    var fd = new FormData();
+    $$('[name=job]:checked', f).forEach(function (c) { fd.append('job', c.value); });
+    ['suburb', 'time', 'name', 'tel', 'email', 'message', 'website'].forEach(function (n) { var el = $('[name="' + n + '"]', f); if (el) fd.append(n, el.value); });
+    var w = $('[name=when]:checked', f); if (w) fd.append('when', w.value);
+    fd.append('form', f.getAttribute('data-form') || '');
+    var inp = $('input[type=file]', f), files = inp && inp.files ? Array.prototype.slice.call(inp.files, 0, 5) : [];
+    return files.reduce(function (p, file, k) {
+      return p.then(function () { return shrink(file); }).then(function (b) {
+        if (b) fd.append('photo', b, 'photo-' + (k + 1) + '.jpg'); else fd.append('skipped', '1');
+      });
+    }, Promise.resolve()).then(function () { return fd; });
+  };
+
   /* ---------- step forms (quick quote and contact) ---------- */
   $$('form[data-steps]').forEach(function (f) {
     var steps = $$('.step', f), bars = $$('.prog i', f), count = $('.count', f), done = $('.done', f);
@@ -272,9 +305,14 @@
     $$('[data-back]', f).forEach(function (b) { b.addEventListener('click', function () { show(i - 1); }); });
     $$('input', f).forEach(function (inp) { inp.addEventListener('input', function () { var fl = inp.closest('[data-need]'); if (fl) fl.classList.remove('bad'); }); });
     $$('[data-pick] input', f).forEach(function (inp) { inp.addEventListener('change', function () { var er = $('.pick-err', f); if (er) er.hidden = true; }); });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!valid(steps[i])) return;
+    var err = $('.send-err', f), opened = Date.now(), sid = '', busy = false;
+    var showErr = function (msg) {
+      if (!err) return;
+      err.textContent = msg + ' Please try again, or call Jack on ';
+      var a = document.createElement('a'); a.href = 'tel:0468390771'; a.textContent = '0468 390 771';
+      err.appendChild(a); err.appendChild(document.createTextNode('.'));
+    };
+    var finish = function () {
       var nm = $('[name=name]', f), first = nm && nm.value.trim().split(/\s+/)[0];
       steps.forEach(function (s) { s.hidden = true; });
       $$('.prog,.head .count', f).forEach(function (n) { n.hidden = true; });
@@ -283,9 +321,46 @@
         var sp = $('[data-name]', done); if (sp) sp.textContent = first ? ', ' + first : '';
         done.hidden = false; done.focus();
       }
+    };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy || !valid(steps[i])) return;
+      var to = f.getAttribute('data-send');
+      if (!to || !window.fetch || !window.FormData) { finish(); return; }
+      var btn = $('[type=submit]', steps[i]), back = $('[data-back]', steps[i]), label = btn ? btn.textContent : '';
+      busy = true; if (err) err.textContent = '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (back) back.disabled = true;
+      if (!sid) sid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      var ctl = window.AbortController ? new AbortController() : null, timer = 0;
+      collect(f).then(function (fd) {
+        fd.append('t', String(Date.now() - opened));
+        fd.append('sid', sid);
+        if (ctl) timer = setTimeout(function () { ctl.abort(); }, 60000);
+        return fetch(to, { method: 'POST', body: fd, credentials: 'omit', signal: ctl ? ctl.signal : undefined });
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || !j.ok) { var no = new Error(j.error || 'status ' + r.status); no.answered = true; throw no; }
+        });
+      }).then(function () {
+        sid = ''; finish();
+      }, function (x) {
+        /* a clear "not sent" gets a fresh id; a lost connection keeps it, so a retry can't send twice */
+        if (x && x.answered) sid = '';
+        var why = x && x.message;
+        showErr(why === 'busy' ? 'Too many requests in a row.' : why === 'invalid' ? 'Something in the form needs another look.' : 'Sorry, that didn’t send.');
+      }).then(function () {
+        clearTimeout(timer); busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (back) back.disabled = false;
+      });
     });
     var again = done && $('[data-again]', done);
-    if (again) again.addEventListener('click', function () { f.reset(); done.hidden = true; $$('.prog,.head .count', f).forEach(function (n) { n.hidden = false; }); $$('.fine', f).forEach(function (n) { n.hidden = false; }); show(0); });
+    if (again) again.addEventListener('click', function () {
+      f.reset(); opened = Date.now(); sid = ''; if (err) err.textContent = '';
+      var t = $('.drop-t', f); if (t) t.textContent = 'Add photos of the job';
+      done.hidden = true; $$('.prog,.head .count', f).forEach(function (n) { n.hidden = false; }); $$('.fine', f).forEach(function (n) { n.hidden = false; }); show(0);
+    });
     show(0);
   });
 
@@ -295,7 +370,7 @@
 
   /* file field shows how many photos were picked */
   $$('.drop input[type=file]').forEach(function (inp) {
-    inp.addEventListener('change', function () { var t = $('.drop-t', inp.closest('.drop')); if (t) t.textContent = inp.files.length ? inp.files.length + (inp.files.length === 1 ? ' photo added' : ' photos added') : 'Add photos of the job'; });
+    inp.addEventListener('change', function () { var n = inp.files.length, t = $('.drop-t', inp.closest('.drop')); if (t) t.textContent = !n ? 'Add photos of the job' : n > 5 ? 'First 5 photos added' : n + (n === 1 ? ' photo added' : ' photos added'); });
   });
 
   /* ---------- gallery filter and viewer ---------- */

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 <script>
 (function(){var r=document.documentElement;r.classList.add('js');
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch(e){}
@@ -23,11 +23,11 @@ try{var en=performance.getEntriesByType('navigation')[0];bf=!!(en&&en.type==='ba
 if(r.classList.contains('motion')&&!nav&&!bf&&!/[?&]intro=0/.test(location.search))r.classList.add('intro-on');
 setTimeout(function(){if(!window.__lmh){r.classList.remove('motion');r.classList.remove('intro-on')}},4500);
 // if a newer version has been published than the copy this browser kept, load the new one once
-try{var B='6';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.text():''}).then(function(t){t=(t||'').trim();
+try{var B='7';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.text():''}).then(function(t){t=(t||'').trim();
 if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)){location.replace(location.pathname+'?r='+t+location.hash)}}).catch(function(){})}catch(e){}
 })();
 </script>
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </head>
 <body class="page-contact">
 <a class="skip" href="#main">Skip to content</a>
@@ -100,9 +100,10 @@ if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)
 </section>
 <section class="sec tight" aria-label="Quote form and contact details">
   <div class="wrap contact">
-    <form class="formcard qq" data-steps novalidate aria-labelledby="cf-h" style="box-shadow:none">
+    <form class="formcard qq" data-steps data-form="contact" data-send="https://dusk-forms.dusk-automation.workers.dev/send/lake-mac" novalidate aria-labelledby="cf-h" style="box-shadow:none">
       <div class="head"><h2 id="cf-h">Request a quote</h2><span class="count">Step 1 of 3</span></div>
       <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="step">
         <p class="q">What needs doing?</p>
         <div class="chips" data-pick role="group" aria-label="Jobs"><label class="chip"><input type="checkbox" name="job" value="roof"><span><svg class="ico" aria-hidden="true"><use href="#i-roof"/></svg>Roof repair or leak</span></label><label class="chip"><input type="checkbox" name="job" value="gutters"><span><svg class="ico" aria-hidden="true"><use href="#i-gutter"/></svg>Gutters &amp; downpipes</span></label><label class="chip"><input type="checkbox" name="job" value="gutter-guard"><span><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg>Gutter guard</span></label><label class="chip"><input type="checkbox" name="job" value="patio"><span><svg class="ico" aria-hidden="true"><use href="#i-patio"/></svg>Patio or verandah</span></label><label class="chip"><input type="checkbox" name="job" value="carpentry"><span><svg class="ico" aria-hidden="true"><use href="#i-hammer"/></svg>Carpentry &amp; repairs</span></label><label class="chip"><input type="checkbox" name="job" value="tiling"><span><svg class="ico" aria-hidden="true"><use href="#i-tile"/></svg>Tiling</span></label><label class="chip"><input type="checkbox" name="job" value="windows"><span><svg class="ico" aria-hidden="true"><use href="#i-window"/></svg>Windows, doors &amp; cladding</span></label><label class="chip"><input type="checkbox" name="job" value="other"><span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Something else</span></label></div><p class="field pick-err" hidden style="color:#A33A2A;font-size:.88rem;font-weight:500;margin:10px 0 0">Pick at least one job.</p>
@@ -125,8 +126,9 @@ if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)
         <div class="field"><label for="cf-mail">Email <span class="hint">(optional)</span></label><input id="cf-mail" name="email" type="email" autocomplete="email"></div>
         <div class="nav2"><button class="btn ghost" type="button" data-back aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button><button class="btn" type="submit">Send request<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></button></div>
       </div>
-      <p class="fine">Design preview: nothing is sent.</p>
-      <div class="done" hidden tabindex="-1"><div class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Thanks<span data-name></span>.</h3><p>On the live website this request would go straight to Lake Mac Home &amp; Roof Co. This is a design preview, so nothing was sent.</p><button class="btn ghost sm" type="button" data-again>Start again</button></div>
+      <p class="send-err" aria-live="assertive"></p>
+      <p class="fine">Goes straight to Jack. Your details are only used to get back to you.</p>
+      <div class="done" hidden tabindex="-1"><div class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Thanks<span data-name></span>.</h3><p>Your request is on its way to Jack. He’ll be in touch to talk through the job.</p><button class="btn ghost sm" type="button" data-again>Send another request</button></div>
     </form>
     <div>
       <div class="cards">
