@@ -39,6 +39,19 @@ Home page hero photo (since 7 December 2026)
     the words at 4.5:1 or better (measured from 320 px phones to 2560 px screens). Slow drift, none
     when the visitor asks for less motion.
 
+Job photos sent by the owner (since 7 December 2026)
+  Six photos Jack sent Luca on 7 December 2026, with no location data in them. Untouched copies:
+    client-sites/_originals/lake-mac-home-roof/jack-2026-12-07/. The web copies are cropped and saved
+    fresh (no metadata); the kitchen "after" is cropped to leave out the fridge and the table.
+  deck-before.jpg + deck-after.jpg  the same corner, bare ground and then a new deck under a pergola frame.
+  deck-pergola.jpg                  the pergola frame going up along the front deck (same house).
+  kitchen-before.jpg + kitchen-after.jpg  the same room (same leadlight windows), stripped to the frame,
+                                    then lined with a kitchen in.
+  roof-sheets.jpg                   dark roof sheets between two roofs. Sent on its own: whether it is
+                                    the before or the after, and its partner photo, are still to come.
+  Used on: Our work (two new before-and-afters and the gallery), Services (Patios, Carpentry) and the
+    home page's Recent work (the deck, in place of the shed). Captions written from the photos.
+
 Earlier home page heroes (no longer on the site)
   27 October to 7 December 2026: an AI-generated scene made on Higgsfield (GPT Image 2.5 stills, a
     Kling 3.0 loop upscaled with Topaz; 16 credits), named as AI-generated in every page's footer.
