@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <script>
 (function(){var r=document.documentElement;r.classList.add('js');
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch(e){}
@@ -23,11 +23,11 @@ try{var en=performance.getEntriesByType('navigation')[0];bf=!!(en&&en.type==='ba
 if(r.classList.contains('motion')&&!nav&&!bf&&!/[?&]intro=0/.test(location.search))r.classList.add('intro-on');
 setTimeout(function(){if(!window.__lmh){r.classList.remove('motion');r.classList.remove('intro-on')}},4500);
 // if a newer version has been published than the copy this browser kept, load the new one once
-try{var B='3';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.text():''}).then(function(t){t=(t||'').trim();
+try{var B='4';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(x){return x.ok?x.text():''}).then(function(t){t=(t||'').trim();
 if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)){location.replace(location.pathname+'?r='+t+location.hash)}}).catch(function(){})}catch(e){}
 })();
 </script>
-<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/site.js?v=4" defer></script>
 </head>
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a>
@@ -121,22 +121,13 @@ if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)
 </section>
 <section class="sec sand" aria-labelledby="v-h">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>What we stand for</p><h2 id="v-h" class="rv">Four things, <em>every job.</em></h2></div><p class="lead rv d1">Taken from how we describe ourselves to our neighbours on Facebook, because they’re the promises that matter most to us.</p></div>
+    <div class="sec-head"><div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>What we stand for</p><h2 id="v-h" class="rv">Four things, <em>every job.</em></h2></div></div>
     <ol class="steps">
       <li class="rv"><h3>Honest workmanship</h3><p>We tell you what we find and do the job the way we’d want it done.</p></li>
       <li class="rv d1"><h3>Fair pricing</h3><p>A clear quote up front, so you know where you stand.</p></li>
       <li class="rv d2"><h3>Your home, like our own</h3><p>Care for the house, the garden and the people in it.</p></li>
       <li class="rv d3"><h3>No job too small</h3><p>The small jobs are the reason we started.</p></li>
     </ol>
-  </div>
-</section>
-<section class="sec" aria-labelledby="b-h">
-  <div class="wrap" style="display:grid;gap:20px">
-    <div class="badgebox rv">
-      <img src="assets/brand/badge.png" alt="The Lake Mac Home &amp; Roof Co. badge" width="640" height="640" loading="lazy">
-      <div><p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>The badge</p><h3 id="b-h">A local badge for a local business.</h3><p>Native flowers drawn in white on terracotta, the colour of so many tile roofs around the lake.</p></div>
-    </div>
-    <p class="todo-card rv">To add with the owner before this goes live: the licence number, how long the business has been running, and a photo of Jack and the family.</p>
   </div>
 </section>
 <section class="cta pitch on-dark" aria-labelledby="cta-h">
@@ -153,7 +144,7 @@ if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)
       <div>
         <div class="fb"><img src="assets/brand/badge-160.png" alt="" width="64" height="64" loading="lazy"><b>Lake Mac<br>Home &amp; Roof Co.</b></div>
         <p>A small, family-owned roofing, guttering and home maintenance service for Lake Macquarie. Fully licensed and insured.</p>
-        <p style="margin:0">ABN 42 669 154 930 &middot; Licence no. <span class="todo">to add</span></p>
+        <p style="margin:0">ABN 42 669 154 930</p>
       </div>
       <div><h4>Get in touch</h4><ul>
         <li><a class="ci" href="tel:0468390771"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>0468 390 771</a></li>
@@ -166,7 +157,7 @@ if(/^\d+$/.test(t)&&t!==B&&!new RegExp('[?&]r='+t+'(&|$)').test(location.search)
       </ul></div>
       <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Our work</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="ftr-base"><span>&copy; <span data-year>2026</span> Lake Mac Home &amp; Roof Co. &middot; Lake Macquarie NSW</span><span>Design preview by Dusk. Job photos are the business’s own. Sources in CREDITS.txt.</span></div>
+    <div class="ftr-base"><span>&copy; <span data-year>2026</span> Lake Mac Home &amp; Roof Co. &middot; Lake Macquarie NSW</span></div>
   </div>
 </footer>
 <div class="bar" aria-label="Quick contact"><a class="btn ghost" href="tel:0468390771"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</a><a class="btn" href="contact.html">Get a quote<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></div>
