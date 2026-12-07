@@ -23,23 +23,30 @@ Business's own material
     414 x 414 square previews. Untouched copies are in client-sites/_originals/lake-mac-home-roof/fb/.
     entry-framed.jpg is cropped to remove a pointing hand at the right edge.
 
-Home page hero scene (AI-generated; said in the footer of every page, no label on the picture itself)
-  Made on Higgsfield on 27 October 2026 for this preview; it is not a photo of a real job or place.
-  hero-wide-1600.jpg, hero-wide-2400.jpg  GPT Image 2.5 (high, 2K, 16:9): terracotta tile roof edge
-    and gutter in the foreground, a calm lake with small sailboats and hazy gum-covered hills beyond.
-  hero-tall-750.jpg, hero-tall-1080.jpg   GPT Image 2.5 (high, 2K, 9:16), the same scene recomposed
-    upright for phones, made with the wide picture as its reference.
-  assets/video/hero-lake.mp4  Kling 3.0 (standard, 5 s, silent) from the wide picture, with the same
-    picture as first and last frame so it loops; upscaled to 1080p with Topaz, re-encoded to H.264,
-    last frame dropped. Shown on computers only; phones get the still picture with a slow drift.
-  Credits used: 2.75 + 2.75 + 7.5 + 3 (upscale) = 16. Untouched files are in
-    client-sites/_originals/lake-mac-home-roof/generated/.
-  The Mixkit stock clip used in the first version (storm water on a tile roof) is no longer on the site;
-    its original stays in client-sites/_originals/lake-mac-home-roof/stock/.
+Home page hero photo (since 7 December 2026)
+  A lakeside jetty at sunset, supplied by Luca on 7 December 2026 (2000 x 1333 JPEG) after the owner
+    said yes to the site. Where the photo comes from and its licence are not recorded yet: confirm
+    both before this becomes the business's live website. Untouched copy:
+    client-sites/_originals/lake-mac-home-roof/supplied/hero-jetty-sunset-2026-12-07.jpg.
+  assets/img/hero-jetty-wide-1600.webp, hero-jetty-wide-2000.webp  the whole photo (computers, tablets).
+  assets/img/hero-jetty-tall-750.webp  an upright crop centred on the sun (x 605 to 1355), for phones.
+  Placed so the horizon sits about 60% down the screen (lower on short screens) with the words in the
+    sky above it; a dark shade over the sky, fading out just above the horizon, keeps the header and
+    the words at 4.5:1 or better (measured from 320 px phones to 2560 px screens). Slow drift, none
+    when the visitor asks for less motion.
+
+Earlier home page heroes (no longer on the site)
+  27 October to 7 December 2026: an AI-generated scene made on Higgsfield (GPT Image 2.5 stills, a
+    Kling 3.0 loop upscaled with Topaz; 16 credits), named as AI-generated in every page's footer.
+    The files as they were on the site are in client-sites/_originals/lake-mac-home-roof/replaced-2026-12-07/;
+    untouched ones in client-sites/_originals/lake-mac-home-roof/generated/.
+  15 to 27 October 2026: a Mixkit stock clip (storm water on a tile roof); its original stays in
+    client-sites/_originals/lake-mac-home-roof/stock/.
 
 Higgsfield
   First version (15 October 2026): not used, the account was on the free plan with 0 credits.
-  Second version (27 October 2026): Starter plan, used for the hero scene above.
+  Second version (27 October 2026): Starter plan, used for the earlier hero scene above.
+  7 December 2026 (hero photo swap): not used.
 
 Not confirmed with the owner (written from the photos or general trade practice)
   Captions on photos, the five-step project story (that the entry photos are one job, and that the

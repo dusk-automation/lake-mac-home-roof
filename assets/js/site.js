@@ -109,31 +109,6 @@
     setTimeout(mapIn, 800);
   }
 
-  /* ---------- hero video: computers only; phones keep the still picture ---------- */
-  var vid = $('.hero video');
-  if (vid) {
-    var big = window.matchMedia('(min-width: 761px)').matches;
-    var save = navigator.connection && navigator.connection.saveData;
-    var vbtn = $('.hero .vbtn');
-    if (!motion || save || !big) {
-      vid.remove();
-    } else {
-      vid.src = vid.getAttribute('data-src');
-      vid.muted = true;
-      vid.addEventListener('playing', function () { vid.classList.add('on'); }, { once: true });
-      var tryPlay = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
-      tryPlay();
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && !vid.dataset.paused) tryPlay(); });
-      if (vbtn) {
-        vbtn.hidden = false;
-        vbtn.addEventListener('click', function () {
-          if (vid.paused) { delete vid.dataset.paused; tryPlay(); vbtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>'; vbtn.setAttribute('aria-label', 'Pause the background video'); }
-          else { vid.pause(); vid.dataset.paused = '1'; vbtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>'; vbtn.setAttribute('aria-label', 'Play the background video'); }
-        });
-      }
-    }
-  }
-
   /* ---------- before / after sliders ---------- */
   $$('.cmp').forEach(function (c) {
     var grip = $('.grip', c), lbB = $('.lb.b', c), lbA = $('.lb.a', c);
