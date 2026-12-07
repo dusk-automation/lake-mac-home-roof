@@ -69,11 +69,6 @@ p{margin:0 0 1em;text-wrap:pretty}
 .link:hover{gap:12px;border-color:var(--terra-d)}
 .link .ico{width:17px;height:17px}
 
-/* design preview strip */
-.strip{margin:0;background:var(--ink);color:#E8DCD6;font-size:.8rem;line-height:1.35;text-align:center;padding:8px var(--gut);position:relative;z-index:61}
-.strip b{color:#fff;font-weight:600}
-.strip .s-short{display:none}
-@media (max-width:640px){.strip .s-long{display:none}.strip .s-short{display:inline}}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:60;height:var(--hdr);transition:background-color .35s,box-shadow .35s,color .35s;background:rgba(251,247,242,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
@@ -195,7 +190,7 @@ p{margin:0 0 1em;text-wrap:pretty}
 }
 @media (max-width:760px){
   .hide-sm{display:none}
-  .hero{--sky:.64;--hh:calc(100svh - 34px);--sw:85%}
+  .hero{--sky:.64;--hh:100svh;--sw:85%}
   .hero .wrap{padding-top:calc(var(--hdr) + 12px)}
   .hero .eyebrow{font-size:.72rem;letter-spacing:.14em;margin-bottom:14px}
   .hero h1{font-size:clamp(2.35rem,10.6vw,3.1rem);margin-bottom:14px}

@@ -28,8 +28,12 @@ Home page hero photo (since 7 December 2026)
     said yes to the site. Where the photo comes from and its licence are not recorded yet: confirm
     both before this becomes the business's live website. Untouched copy:
     client-sites/_originals/lake-mac-home-roof/supplied/hero-jetty-sunset-2026-12-07.jpg.
-  assets/img/hero-jetty-wide-1600.webp, hero-jetty-wide-2000.webp  the whole photo (computers, tablets).
-  assets/img/hero-jetty-tall-750.webp  an upright crop centred on the sun (x 605 to 1355), for phones.
+  Upscaled to 4K on Higgsfield on 7 December 2026 (Bytedance Image Upscale, 4096 x 2737, 2 credits,
+    paid with Luca's OK). Untouched result:
+    client-sites/_originals/lake-mac-home-roof/generated/hero-jetty-4k-upscale-2026-12-07.png.
+  assets/img/hero-jetty-wide-1600/2560/3840.webp  the whole photo (computers and tablets; the browser
+    picks the size the screen needs).
+  assets/img/hero-jetty-tall-1080/1536.webp  an upright crop centred on the sun, for phones.
   Placed so the horizon sits about 60% down the screen (lower on short screens) with the words in the
     sky above it; a dark shade over the sky, fading out just above the horizon, keeps the header and
     the words at 4.5:1 or better (measured from 320 px phones to 2560 px screens). Slow drift, none
@@ -46,7 +50,7 @@ Earlier home page heroes (no longer on the site)
 Higgsfield
   First version (15 October 2026): not used, the account was on the free plan with 0 credits.
   Second version (27 October 2026): Starter plan, used for the earlier hero scene above.
-  7 December 2026 (hero photo swap): not used.
+  7 December 2026: hero photo swap, no credits; 4K upscale of that photo, 2 credits.
 
 Not confirmed with the owner (written from the photos or general trade practice)
   Captions on photos, the five-step project story (that the entry photos are one job, and that the
